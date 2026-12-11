@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IEEE Shuffle — ENET'Com Student Branch</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     TOAST CONTAINER
+════════════════════════════════════════ -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ════════════════════════════════════════
+     CONFIRMATION MODAL
+════════════════════════════════════════ -->
+<div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-icon">⚠️</div>
+    <h3 id="confirm-title">Are you sure?</h3>
+    <p id="confirm-message">This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button id="confirm-cancel" class="btn btn-ghost">Cancel</button>
+      <button id="confirm-ok" class="btn btn-danger">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     MEMBER FORM MODAL
+════════════════════════════════════════ -->
+<div id="member-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal-box modal-large">
+    <div class="modal-header">
+      <h3 id="modal-title">Add Member</h3>
+      <button class="modal-close" id="modal-close-btn" aria-label="Close">✕</button>
+    </div>
+    <form id="member-form" class="member-form" novalidate>
+      <!-- Photo -->
+      <div class="form-photo-section">
+        <div class="photo-preview" id="photo-preview">
+          <span class="photo-placeholder-icon">👤</span>
+        </div>
+        <div class="photo-controls">
+          <label for="photo-input" class="btn btn-secondary btn-sm">Upload Photo</label>
+          <input type="file" id="photo-input" accept="image/*" class="hidden" />
+          <button type="button" id="photo-remove-btn" class="btn btn-ghost btn-sm hidden">Remove</button>
+          <p class="photo-hint">JPG, PNG · Max 300 KB</p>
+        </div>
+      </div>
+
+      <!-- Basic Info -->
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="member-name">Full Name <span class="required">*</span></label>
+          <input type="text" id="member-name" placeholder="e.g. Ahmed Ben Salem" required />
+        </div>
+        <div class="form-group">
+          <label for="member-position">Current Position</label>
+          <select id="member-position">
+            <option value="None">None</option>
+            <option value="Chair">Chair</option>
+            <option value="Vice Chair">Vice Chair</option>
+            <option value="Treasurer">Treasurer</option>
+            <option value="HR Manager">HR Manager</option>
+            <option value="Secretary">Secretary</option>
+            <option value="Graphic Designer">Graphic Designer</option>
+            <option value="Video Editor">Video Editor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="member-chapter">Chapter</label>
+          <select id="member-chapter">
+            <option value="None">None</option>
+            <option value="EMBS">EMBS</option>
+            <option value="CS">CS</option>
+            <option value="RAS">RAS</option>
+            <option value="IAS">IAS</option>
+            <option value="WIE">WIE</option>
+            <option value="PES">PES</option>
+            <option value="IES">IES</option>
+            <option value="CAS">CAS</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="form-stats-section">
+        <h4 class="stats-heading">Member Statistics</h4>
+        <div class="stats-grid">
+          <div class="stat-input-row" data-stat="leadership">
+            <div class="stat-label">
+              <span class="stat-emoji">🎯</span>
+              <span>Leadership</span>
+            </div>
+            <div class="stat-stars" data-stat="leadership">
+              <button type="button" class="star" data-val="1">★</button>
+              <button type="button" class="star" data-val="2">★</button>
+              <button type="button" class="star" data-val="3">★</button>
+              <button type="button" class="star" data-val="4">★</button>
+              <button type="button" class="star" data-val="5">★</button>
+            </div>
+            <span class="stat-value-label">3</span>
+          </div>
+          <div class="stat-input-row" data-stat="softSkills">
+            <div class="stat-label">
+              <span class="stat-emoji">🤝</span>
+              <span>Soft Skills</span>
+            </div>
+            <div class="stat-stars" data-stat="softSkills">
+              <button type="button" class="star" data-val="1">★</button>
+              <button type="button" class="star" data-val="2">★</button>
+              <button type="button" class="star" data-val="3">★</button>
+              <button type="button" class="star" data-val="4">★</button>
+              <button type="button" class="star" data-val="5">★</button>
+            </div>
+            <span class="stat-value-label">3</span>
+          </div>
+          <div class="stat-input-row" data-stat="hardWork">
+            <div class="stat-label">
+              <span class="stat-emoji">⚡</span>
+              <span>Hard Work</span>
+            </div>
+            <div class="stat-stars" data-stat="hardWork">
+              <button type="button" class="star" data-val="1">★</button>
+              <button type="button" class="star" data-val="2">★</button>
+              <button type="button" class="star" data-val="3">★</button>
+              <button type="button" class="star" data-val="4">★</button>
+              <button type="button" class="star" data-val="5">★</button>
+            </div>
+            <span class="stat-value-label">3</span>
+          </div>
+          <div class="stat-input-row" data-stat="hardSkills">
+            <div class="stat-label">
+              <span class="stat-emoji">🔧</span>
+              <span>Hard Skills</span>
+            </div>
+            <div class="stat-stars" data-stat="hardSkills">
+              <button type="button" class="star" data-val="1">★</button>
+              <button type="button" class="star" data-val="2">★</button>
+              <button type="button" class="star" data-val="3">★</button>
+              <button type="button" class="star" data-val="4">★</button>
+              <button type="button" class="star" data-val="5">★</button>
+            </div>
+            <span class="stat-value-label">3</span>
+          </div>
+          <div class="stat-input-row" data-stat="creativity">
+            <div class="stat-label">
+              <span class="stat-emoji">🎨</span>
+              <span>Creativity</span>
+            </div>
+            <div class="stat-stars" data-stat="creativity">
+              <button type="button" class="star" data-val="1">★</button>
+              <button type="button" class="star" data-val="2">★</button>
+              <button type="button" class="star" data-val="3">★</button>
+              <button type="button" class="star" data-val="4">★</button>
+              <button type="button" class="star" data-val="5">★</button>
+            </div>
+            <span class="stat-value-label">3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="form-cancel-btn" class="btn btn-ghost">Cancel</button>
+        <button type="submit" id="form-submit-btn" class="btn btn-primary">Add Member</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     APP SHELL
+════════════════════════════════════════ -->
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+            <rect width="36" height="36" rx="10" fill="url(#brand-grad)"/>
+            <text x="18" y="25" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="14" fill="white">SB</text>
+            <defs>
+              <linearGradient id="brand-grad" x1="0" y1="0" x2="36" y2="36">
+                <stop offset="0%" stop-color="#00629B"/>
+                <stop offset="100%" stop-color="#00AEEF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">IEEE Shuffle</span>
+          <span class="brand-sub">ENET'Com SB</span>
+        </div>
+      </div>
+      <button class="sidebar-toggle" id="sidebar-toggle-btn" aria-label="Toggle sidebar">☰</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="members">
+        <span class="nav-icon">👥</span>
+        <span class="nav-label">Members</span>
+        <span class="nav-badge" id="members-count-badge">0</span>
+      </a>
+      <a href="#" class="nav-item" data-page="shuffle">
+        <span class="nav-icon">🔀</span>
+        <span class="nav-label">Shuffle</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-icon-label" id="theme-toggle-btn" aria-label="Toggle theme">
+        <span id="theme-icon">☀️</span>
+        <span class="nav-label" id="theme-label">Light Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="main-content">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-mobile-toggle" id="sidebar-mobile-btn" aria-label="Open menu">☰</button>
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="data-actions">
+          <button class="btn btn-ghost btn-sm" id="export-btn" title="Export members to JSON">⬆ Export</button>
+          <label for="import-input" class="btn btn-ghost btn-sm" title="Import members from JSON">⬇ Import</label>
+          <input type="file" id="import-input" accept=".json" class="hidden" />
+        </div>
+      </div>
+    </header>
+
+    <!-- ── PAGE: DASHBOARD ── -->
+    <section class="page" id="page-dashboard">
+      <div class="page-intro">
+        <h2>Welcome back 👋</h2>
+        <p>Here's an overview of your IEEE Student Branch members.</p>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stat-cards-grid" id="dashboard-stat-cards">
+        <div class="stat-card">
+          <div class="stat-card-icon">👥</div>
+          <div class="stat-card-body">
+            <span class="stat-card-value" id="dc-total">0</span>
+            <span class="stat-card-label">Total Members</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">🎯</div>
+          <div class="stat-card-body">
+            <span class="stat-card-value" id="dc-leadership">—</span>
+            <span class="stat-card-label">Avg. Leadership</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">🤝</div>
+          <div class="stat-card-body">
+            <span class="stat-card-value" id="dc-softskills">—</span>
+            <span class="stat-card-label">Avg. Soft Skills</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">⚡</div>
+          <div class="stat-card-body">
+            <span class="stat-card-value" id="dc-hardwork">—</span>
+            <span class="stat-card-label">Avg. Hard Work</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">🔧</div>
+          <div class="stat-card-body">
+            <span class="stat-card-value" id="dc-hardskills">—</span>
+            <span class="stat-card-label">Avg. Hard Skills</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">🎨</div>
+          <div class="stat-card-body">
+            <span class="stat-card-value" id="dc-creativity">—</span>
+            <span class="stat-card-label">Avg. Creativity</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3 class="chart-title">Members by Chapter</h3>
+          <div id="chapter-chart" class="bar-chart-container"></div>
+        </div>
+        <div class="chart-card">
+          <h3 class="chart-title">Members by Position</h3>
+          <div id="position-chart" class="bar-chart-container"></div>
+        </div>
+      </div>
+
+      <!-- Radar-style avg stats chart -->
+      <div class="chart-card full-width-card">
+        <h3 class="chart-title">Average Skills Breakdown</h3>
+        <div id="skills-bar-chart" class="skills-bar-chart-container"></div>
+      </div>
+    </section>
+
+    <!-- ── PAGE: MEMBERS ── -->
+    <section class="page hidden" id="page-members">
+      <div class="members-toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search members…" class="search-input" />
+        </div>
+        <div class="filter-row">
+          <select id="filter-chapter" class="filter-select">
+            <option value="">All Chapters</option>
+            <option value="EMBS">EMBS</option>
+            <option value="CS">CS</option>
+            <option value="RAS">RAS</option>
+            <option value="IAS">IAS</option>
+            <option value="WIE">WIE</option>
+            <option value="PES">PES</option>
+            <option value="IES">IES</option>
+            <option value="CAS">CAS</option>
+            <option value="Other">Other</option>
+            <option value="None">No Chapter</option>
+          </select>
+          <select id="filter-position" class="filter-select">
+            <option value="">All Positions</option>
+            <option value="Chair">Chair</option>
+            <option value="Vice Chair">Vice Chair</option>
+            <option value="Treasurer">Treasurer</option>
+            <option value="HR Manager">HR Manager</option>
+            <option value="Secretary">Secretary</option>
+            <option value="Graphic Designer">Graphic Designer</option>
+            <option value="Video Editor">Video Editor</option>
+            <option value="None">No Position</option>
+          </select>
+          <select id="sort-select" class="filter-select">
+            <option value="name-asc">Name A→Z</option>
+            <option value="name-desc">Name Z→A</option>
+            <option value="leadership-desc">Best Leadership</option>
+            <option value="softSkills-desc">Best Soft Skills</option>
+            <option value="hardWork-desc">Best Hard Work</option>
+            <option value="hardSkills-desc">Best Hard Skills</option>
+            <option value="creativity-desc">Most Creative</option>
+            <option value="date-desc">Newest First</option>
+          </select>
+        </div>
+        <button id="add-member-btn" class="btn btn-primary">
+          <span>+</span> Add Member
+        </button>
+      </div>
+
+      <!-- Members grid -->
+      <div id="members-grid" class="members-grid"></div>
+      <div id="members-empty" class="empty-state hidden">
+        <div class="empty-illustration">👥</div>
+        <h3>No members yet</h3>
+        <p>Add your first IEEE member to get started.</p>
+        <button class="btn btn-primary" id="empty-add-btn">+ Add Member</button>
+      </div>
+    </section>
+
+    <!-- ── PAGE: SHUFFLE ── -->
+    <section class="page hidden" id="page-shuffle">
+      <div class="page-intro">
+        <h2>ExCom Board Generator</h2>
+        <p>Generate and visualize Executive Committee compositions using different strategies.</p>
+      </div>
+
+      <div class="shuffle-modes-grid">
+        <button class="shuffle-mode-card mode-best" data-mode="best">
+          <span class="mode-icon">🏆</span>
+          <span class="mode-title">Best Board</span>
+          <span class="mode-desc">Globally optimized using assignment algorithm</span>
+        </button>
+        <button class="shuffle-mode-card mode-worst" data-mode="worst">
+          <span class="mode-icon">💔</span>
+          <span class="mode-title">Worst Board</span>
+          <span class="mode-desc">Least suitable committee possible</span>
+        </button>
+        <button class="shuffle-mode-card mode-random" data-mode="random">
+          <span class="mode-icon">🎲</span>
+          <span class="mode-title">Random Board</span>
+          <span class="mode-desc">Completely random, no duplicates</span>
+        </button>
+        <button class="shuffle-mode-card mode-funny" data-mode="funny">
+          <span class="mode-icon">😂</span>
+          <span class="mode-title">Funny Board</span>
+          <span class="mode-desc">Unexpected but hilarious assignments</span>
+        </button>
+        <button class="shuffle-mode-card mode-weird" data-mode="weird">
+          <span class="mode-icon">🤪</span>
+          <span class="mode-title">Weird Board</span>
+          <span class="mode-desc">Maximum mismatch, maximum chaos</span>
+        </button>
+      </div>
+
+      <div id="board-loading" class="board-loading hidden">
+        <div class="loader-ring"></div>
+        <p>Computing optimal assignment…</p>
+      </div>
+
+      <div id="board-result" class="board-result hidden">
+        <div class="board-result-header">
+          <div>
+            <h3 id="board-mode-title">Best Board</h3>
+            <p id="board-subtitle" class="board-subtitle"></p>
+          </div>
+          <div class="board-score-pill" id="board-total-score"></div>
+        </div>
+        <div id="board-cards-grid" class="board-cards-grid"></div>
+      </div>
+
+      <div id="shuffle-empty" class="empty-state">
+        <div class="empty-illustration">🔀</div>
+        <h3>Ready to Shuffle</h3>
+        <p>You need at least <strong>7 members</strong> to generate a board. Add more members first.</p>
+        <button class="btn btn-primary" id="shuffle-go-members-btn">Go to Members</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
